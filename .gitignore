@@ -1,0 +1,31 @@
+# Data and models
+data/
+*.csv
+*.parquet
+*.zip
+*.pkl
+*.joblib
+
+# Network captures and logs (may contain private addresses and traffic)
+*.pcap
+*.pcapng
+*.cap
+captures/
+logs/
+*.log
+
+# Environment and secrets
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+secrets*
+
+# Python and macOS clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.claude/settings.local.json
