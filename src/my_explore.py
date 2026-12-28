@@ -1,19 +1,5 @@
-import pandas as pd
+from data import FRIDAY, MONDAY, load_flows, clean_flows
 import numpy as np
-from pathlib import Path
-
-PROJECT = Path(__file__).resolve().parent.parent
-FRIDAY = PROJECT / "data" / "raw" / "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv"
-MONDAY = PROJECT / "data" / "raw" / "Monday-WorkingHours.pcap_ISCX.csv"
-
-def load_flows(path):
-    flows = pd.read_csv(path)
-    flows.columns = flows.columns.str.strip()
-    return flows
-
-def clean_flows(flows):
-    flows = flows.replace([np.inf, -np.inf], np.nan)
-    return flows.dropna()
 
 flows = load_flows(FRIDAY)
 print(flows.shape)
