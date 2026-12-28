@@ -12,8 +12,8 @@ def load_flows(path):
     return flows
 
 def clean_flows(flows):
-    bad = np.isinf(flows["Flow Bytes/s"])
-    return flows[~bad]
+    flows = flows.replace([np.inf, -np.inf], np.nan)
+    return flows.dropna()
 
 flows = load_flows(FRIDAY)
 print(flows.shape)
@@ -28,4 +28,9 @@ clean = clean_flows(flows)
 print(flows.shape)
 print(clean.shape)
 
+numbers = monday.select_dtypes("number")
+infinite = np.isinf(numbers).sum()
+missing = numbers.isna().sum()
 
+print(infinite[infinite > 0])
+print(missing[missing > 0])
