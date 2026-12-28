@@ -34,3 +34,4 @@ missing = numbers.isna().sum()
 
 print(infinite[infinite > 0])
 print(missing[missing > 0])
+print(clean["Label"].value_counts())

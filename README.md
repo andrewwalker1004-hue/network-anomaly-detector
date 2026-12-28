@@ -54,6 +54,6 @@ Then run:
 
 ## Exploration findings
 
-- The Friday file has 225,745 flows: 128027 DDoS attacks flows and 97,718 normal.
-- Problem I found: 30 rows had infinite values in the "Flow Bytes/s" column.
+- The Friday file has 225,745 flows: 128,027 DDoS attack flows and 97,718 normal.
+- Problem I found: 34 rows had infinite or missing values.
 - I removed those rows because only 2 of 128,027 attack flows were in them.
