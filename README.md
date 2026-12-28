@@ -54,4 +54,6 @@ Then run:
 
 ## Exploration findings
 
-Not run yet.
+- The Friday file has 225,745 flows: 128027 attacks and 97718 normal.
+- Problem I found: 30 rows had infinite values in the "Flow Bytes/s" column.
+- I removed those rows because only 2 of 128,027 attack flows were in them.
