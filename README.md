@@ -2,7 +2,7 @@
 
 A detector that learns what normal network traffic looks like and flags traffic that does not.
 
-**Status:** milestone 1 (explore the dataset) done. Next: baseline model
+**Status:** milestone 2 (Baseline Model) done. Next: scoring live or replayed traffic
 
 ## Roadmap
 
@@ -57,3 +57,15 @@ Then run:
 - The Friday file has 225,745 flows: 128,027 DDoS attack flows and 97,718 normal.
 - Problem I found: 34 rows had infinite or missing values.
 - I removed those rows because only 2 of 128,027 attack flows were in them.
+
+## Baseline model results
+
+Model: Isolation Forest, trained only on Monday traffic and tested on Friday traffic.
+
+| Trees | Precision | Recall |
+|---|---|---|
+| 500 | 78% | 63.5% |
+
+- With 100 trees, recall ranged from 18% to 63.6% across three random seeds.
+- With 500 trees, recall stayed at 63.5% across all three seeds.
+- Limits: the model still misses about one third of attacks, and I chose the number of trees using the test data.
