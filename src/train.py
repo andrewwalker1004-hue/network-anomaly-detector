@@ -8,7 +8,7 @@ friday = clean_flows(load_flows(FRIDAY))
 X_test = friday.drop(columns="Label")
 
 def evaluate(train_table, test_table, seed):
-    model = IsolationForest(random_state=seed)
+    model = IsolationForest(n_estimators=500, random_state=seed)
     model.fit(train_table)
 
     monday_flags = model.predict(train_table)
