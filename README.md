@@ -2,7 +2,7 @@
 
 A detector that learns what normal network traffic looks like and flags traffic that does not.
 
-**Status:** milestone 1 (explore the dataset) in progress.
+**Status:** milestone 1 (explore the dataset) done. Next: baseline model
 
 ## Roadmap
 
@@ -54,6 +54,6 @@ Then run:
 
 ## Exploration findings
 
-- The Friday file has 225,745 flows: 128027 attacks and 97718 normal.
+- The Friday file has 225,745 flows: 128027 DDoS attacks flows and 97,718 normal.
 - Problem I found: 30 rows had infinite values in the "Flow Bytes/s" column.
 - I removed those rows because only 2 of 128,027 attack flows were in them.
