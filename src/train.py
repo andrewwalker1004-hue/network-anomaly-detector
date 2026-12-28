@@ -7,8 +7,8 @@ X_train = monday.drop(columns="Label")
 friday = clean_flows(load_flows(FRIDAY))
 X_test = friday.drop(columns="Label")
 
-def evaluate(train_table, test_table):
-    model = IsolationForest(random_state=42)
+def evaluate(train_table, test_table, seed):
+    model = IsolationForest(random_state=seed)
     model.fit(train_table)
 
     monday_flags = model.predict(train_table)
@@ -17,8 +17,6 @@ def evaluate(train_table, test_table):
     test_flags = model.predict(test_table)
     print(friday[test_flags == -1]["Label"].value_counts())
 
-print("Dog A: all clues")
-evaluate(X_train, X_test)
-
-print("Dog B: no port")
-evaluate(X_train.drop(columns="Destination Port"), X_test.drop(columns="Destination Port"))
+for seed in [42, 7, 123]:
+    print("Seed", seed)
+    evaluate(X_train, X_test, seed)
