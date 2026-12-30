@@ -50,6 +50,7 @@ Then run:
 
 ```bash
 ./.venv/bin/python src/my_explore.py
+./.venv/bin/python src/train.py
 ```
 
 ## Exploration findings
@@ -69,3 +70,17 @@ Model: Isolation Forest, trained only on Monday traffic and tested on Friday tra
 - With 100 trees, recall ranged from 18% to 63.6% across three random seeds.
 - With 500 trees, recall stayed at 63.5% across all three seeds.
 - Limits: the model still misses about one third of attacks, and I chose the number of trees using the test data.
+
+## Smaller model for live traffic
+
+Live scoring needs features I can calculate myself, so I cut the model from 78 features to 6.
+
+| Features | Precision | Recall |
+|---|---|---|
+| 78 | 78% | 63.5% |
+| 6 | 37% | 16.8% |
+| 7 (added packets per second) | 36% to 42% | 12.6% to 16.7% |
+
+- The smaller model is much less likely at catching attacks.
+- A likely reason: it judges one flow at a time, and a flood shows up in many flows at once.
+- The 78-feature results come from an earlier commit.
