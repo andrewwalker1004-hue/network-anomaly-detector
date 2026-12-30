@@ -6,6 +6,15 @@ PROJECT = Path(__file__).resolve().parent.parent
 FRIDAY = PROJECT / "data" / "raw" / "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv"
 MONDAY = PROJECT / "data" / "raw" / "Monday-WorkingHours.pcap_ISCX.csv"
 
+FEATURES = [
+    "Destination Port",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets"
+]
+
 def load_flows(path):
     """Read a CSV file from path and return a table of flows"""
     flows = pd.read_csv(path)
