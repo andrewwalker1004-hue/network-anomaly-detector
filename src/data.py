@@ -12,7 +12,8 @@ FEATURES = [
     "Total Fwd Packets",
     "Total Backward Packets",
     "Total Length of Fwd Packets",
-    "Total Length of Bwd Packets"
+    "Total Length of Bwd Packets",
+    "Packets Per Second"
 ]
 
 def load_flows(path):
@@ -26,3 +27,10 @@ def clean_flows(flows):
     """Return the flows without rows that have infinite or missing values"""
     flows = flows.replace([np.inf, -np.inf], np.nan)
     return flows.dropna()
+
+def add_speed(flows):
+    """Return the flows with a Packets Per Second column added."""
+    total = flows["Total Fwd Packets"] + flows["Total Backward Packets"]
+    seconds = flows["Flow Duration"] / 1_000_000
+    flows["Packets Per Second"] = total / seconds
+    return flows

@@ -1,10 +1,10 @@
-from data import FRIDAY, MONDAY, FEATURES, load_flows, clean_flows
+from data import FRIDAY, MONDAY, FEATURES, add_speed, load_flows, clean_flows
 from sklearn.ensemble import IsolationForest
 
-monday = clean_flows(load_flows(MONDAY))
+monday = clean_flows(add_speed(load_flows(MONDAY)))
 X_train = monday[FEATURES]
 
-friday = clean_flows(load_flows(FRIDAY))
+friday = clean_flows(add_speed(load_flows(FRIDAY)))
 X_test = friday[FEATURES]
 
 def evaluate(train_table, test_table, seed):
